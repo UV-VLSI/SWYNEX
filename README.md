@@ -1,72 +1,147 @@
-# SWYNEX VLSI Design Internship
-## Task 01 – Specify Logic
+# SWYNEX – VLSI Design Internship
 
-### 1. Project Overview
+This repository contains the project work completed as part of the SWYNEX VLSI Design Internship.
 
-This project specifies the behavior of a simulated digital controller
-using the supplied practice dataset, data dictionary, and validation
-template.
+---
 
-### 2. Input Files
+# Task 01 – Specify Logic
 
-- input/practice-data.csv
-- input/data-dictionary.csv
-- input/validation-template.csv
+## 1. Project Overview
 
-The original input files have been preserved unchanged.
+This task specifies the behavior of a simulated digital controller using the supplied synthetic practice dataset, data dictionary, and validation template.
 
-### 3. Logic Specification
+## 2. Input Files
+
+- `input/practice-data.csv`
+- `input/data-dictionary.csv`
+- `input/validation-template.csv`
+
+The original input files have been preserved.
+
+## 3. Logic Specification
 
 The controller output is HIGH only when:
-- reset = 0
-- enable = 1
-- input_a = 1
-- input_b = 1
+
+- `reset = 0`
+- `enable = 1`
+- `input_a = 1`
+- `input_b = 1`
 
 Boolean equation:
 
-Y = (~reset) AND enable AND input_a AND input_b
+`Y = (~reset) & enable & input_a & input_b`
 
-The implementation is specified as combinational logic because
-the supplied dataset does not define clocked behavior.
+The logic is combinational because the supplied dataset does not define clocked behavior.
 
-### 4. Truth Table
+## 4. Truth Table
 
 The complete 16-record truth table is available at:
 
-output/truth-table.csv
+`output/truth-table.csv`
 
-### 5. Validation
+## 5. Validation
 
 Validation was performed using Python.
 
-Executed checks:
 - All 16 original records matched the specified logic.
 - T01: Normal input passed.
 - T02: Missing or empty input was rejected.
 - T03: Constraint violation was rejected.
 
-### 6. Reproducibility
+## 6. Reproducibility
 
-Run the following command from the project root:
+Run from the project root:
 
-python3 scripts/validate_data.py
+`python3 scripts/validate_data.py`
 
-### 7. Evidence
+## 7. Evidence
 
-Validation output is stored in:
+Validation output:
 
-evidence/validation-log.txt
+`evidence/validation-log.txt`
 
-### 8. Assumptions
+## 8. Assumptions
 
 - Inputs are binary values (0 or 1).
-- Reset is treated as active HIGH.
+- Reset is active HIGH.
 - Reset forces the output LOW.
-- No clock or internal state is specified by the supplied dataset.
+- No clock or internal state is specified.
 
-### 9. Project Scope
+---
 
-This submission covers Task 01: logic specification and validation.
-Future RTL implementation and additional project integration are
-outside the scope of this task.
+# Task 02 – Write Verilog
+
+## 1. Project Overview
+
+This task implements a small synthesizable digital controller using Verilog HDL.
+
+The implementation follows the functional behavior identified in the supplied synthetic practice dataset.
+
+## 2. RTL Source
+
+Verilog source:
+
+`rtl/digital_controller.v`
+
+Module name: `digital_controller`
+
+## 3. Input and Output Signals
+
+| Signal | Direction | Description |
+|---|---|---|
+| reset | Input | Active-HIGH reset |
+| enable | Input | Controller enable |
+| input_a | Input | First data input |
+| input_b | Input | Second data input |
+| output_y | Output | Controller output |
+
+## 4. Functional Description
+
+The output becomes HIGH only when reset is LOW and all three remaining inputs are HIGH.
+
+The implementation uses combinational logic with a continuous assignment.
+
+## 5. Design Decisions
+
+- Implemented using synthesizable Verilog.
+- Used a combinational logic architecture.
+- No clock or sequential elements are required.
+- No additional input signals or external dependencies were introduced.
+- The original synthetic practice dataset is used as the functional reference.
+
+## 6. Assumptions and Limitations
+
+- All functional inputs are binary (0 or 1).
+- Reset is interpreted as active HIGH.
+- Reset forces the output LOW.
+- Unknown simulation values are not treated as physical input conditions.
+- No timing, clock frequency, or sequential behavior was specified.
+- Hardware synthesis and FPGA implementation have not been claimed.
+
+## 7. RTL Compilation
+
+The RTL can be checked using Icarus Verilog:
+
+`iverilog -tnull -s digital_controller rtl/digital_controller.v`
+
+## 8. Source Control
+
+Task 02 RTL was committed and pushed to the GitHub repository.
+
+Commit: `1804d03`
+
+---
+
+# Tools Used
+
+- Verilog HDL
+- Python 3
+- Icarus Verilog
+- Git and GitHub
+- Visual Studio Code
+
+# Project Scope
+
+This repository maintains separate documentation and implementation records for Task 01 and Task 02. All supplied practice inputs are fictional synthetic data.
+
+Further verification, synthesis, and hardware implementation should only be claimed when supported by corresponding evidence.
