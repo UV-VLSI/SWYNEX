@@ -145,3 +145,93 @@ Commit: `1804d03`
 This repository maintains separate documentation and implementation records for Task 01 and Task 02. All supplied practice inputs are fictional synthetic data.
 
 Further verification, synthesis, and hardware implementation should only be claimed when supported by corresponding evidence.
+---
+
+# Task 03 – Digital Controller Simulation
+
+## 1. Overview
+
+Task 03 focuses on simulating and verifying the digital controller
+developed during the previous tasks.
+
+The existing Task 02 RTL design was used without changing its
+Boolean functionality.
+
+## 2. Design Specification
+
+The controller has four inputs and one output:
+
+- reset
+- enable
+- input_a
+- input_b
+- output_y
+
+Boolean expression:
+
+    output_y = (~reset) & enable & input_a & input_b
+
+The output becomes HIGH only when reset is LOW and all
+three control/data inputs are HIGH.
+
+## 3. Simulation Environment
+
+Tools used:
+
+- Verilog HDL
+- Icarus Verilog
+- Surfer waveform viewer
+- Git and GitHub
+
+## 4. Verification Methodology
+
+A self-checking Verilog testbench was developed to exhaustively
+test all 16 possible binary input combinations.
+
+Each input combination is applied for 10 ns.
+The observed output is compared against the expected output.
+
+## 5. Simulation Results
+
+| Parameter | Result |
+|-----------|--------|
+| Total test cases | 16 |
+| Passed | 16 |
+| Failed | 0 |
+| Pass percentage | 100% |
+| Final status | ALL TESTS PASSED |
+
+## 6. Verification Evidence
+
+The following evidence is included:
+
+- evidence/simulation-log.txt
+- evidence/validation-log.txt
+- evidence/waveforms/digital_controller.vcd
+- output/simulation-results.csv
+- output/tb.png
+
+The VCD waveform can be opened using Surfer.
+
+## 7. Assumptions and Design Decisions
+
+Refer to:
+
+- docs/assumptions.md
+- docs/design-decisions.md
+
+## 8. Limitations
+
+This task demonstrates functional RTL simulation only.
+
+No physical hardware validation, synthesis-based timing analysis,
+power analysis, or silicon characterization was performed.
+
+## 9. Conclusion
+
+All 16 binary input combinations were successfully simulated.
+The observed controller output matched the expected Boolean
+function for every test case.
+
+Task 03 simulation and functional verification completed
+successfully.
