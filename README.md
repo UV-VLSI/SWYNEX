@@ -235,3 +235,54 @@ function for every test case.
 
 Task 03 simulation and functional verification completed
 successfully.
+---
+
+# Task 04 – Simulation Report and Timing Documentation
+
+## Overview
+
+Task 04 documents the timing assumptions, simulation results and waveform behaviour of the digital controller developed in the previous tasks.
+
+The existing Task 03 RTL and simulation evidence were reused without modification.
+
+## Tools
+
+- Verilog HDL
+- Icarus Verilog
+- Surfer waveform viewer
+- Git and GitHub
+
+## Timing Summary
+
+| Parameter | Value |
+|---|---|
+| Time unit | 1 ns |
+| Precision | 1 ps |
+| Test-vector interval | 10 ns |
+| Total test vectors | 16 |
+| Total simulation time | 160 ns |
+
+## Validation Summary
+
+| Total tests | Passed | Failed |
+|---:|---:|---:|
+| 16 | 16 | 0 |
+
+Three representative validation cases are documented in the Task 04 simulation report.
+
+## Evidence
+
+- `evidence/simulation-log.txt`
+- `evidence/waveforms/digital_controller.vcd`
+- `output/simulation-results.csv`
+- `evidence/task04-waveform.png`
+
+## Report
+
+See `docs/task04-simulation-report.md` for the complete simulation report, validation cases, timing assumptions, waveform observations, design decisions and limitations.
+
+## Limitations
+
+This work demonstrates functional RTL simulation only. Physical propagation delay, power consumption, hardware performance and post-layout timing were not measured.
+
+**Task 04 documentation completed.**
